@@ -48,5 +48,29 @@ CHECK (Balance >= 1000);
 drop table AccountBranches;
 
 describe Accounts;
+describe customers;
 alter table Accounts add primary key (AccountID);
+alter table Customers add primary key (CustomerID);
+	
+ALTER TABLE Accounts
+ADD CustomerID INT;
 
+ALTER TABLE Accounts
+ADD CONSTRAINT 
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID); 
+
+ALTER TABLE Customers
+MODIFY FirstName VARCHAR(50) NOT NULL; 
+ alter TABLE Customers
+ADD CONSTRAINT uq_Email UNIQUE (Email);
+
+INSERT INTO Customers
+(CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
+VALUES
+(101,'Rahul','Sharma','rahul@gmail.com','9876543210','1998-04-15');
+
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(201,101,'Savings',25000);
